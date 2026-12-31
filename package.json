@@ -1,11 +1,13 @@
 {
-  "name": "logo-maker-pro",
-  "version": "0.3.0",
+  "name": "tizandish-design-studio",
+  "version": "0.4.0",
   "private": true,
-  "description": "Dependency-free browser logo editor",
+  "description": "Local-first modular browser design suite with isolated logo, 2D drafting and 3D workspaces",
   "scripts": {
     "test": "node --test",
     "check": "node --check src/app.js && node --check src/project-schema.js && node --test"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
