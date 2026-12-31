@@ -1,5 +1,15 @@
 # Manual QA checklist
 
+## 0.2.0 visual refresh
+
+- [ ] Verify compact SVG icons render consistently in toolbar, inspector, and layer list.
+- [ ] Verify icon-only actions expose an accessible label or title.
+- [ ] Verify the artboard remains visually dominant at desktop and mobile widths.
+- [ ] Verify inspector controls remain readable and usable at narrow widths.
+- [ ] Verify reduced-motion preference does not break interaction.
+- [ ] Verify app loads without an external font or icon request.
+
+
 Run these checks after opening index.html in a current desktop browser and on a mobile browser.
 
 ## Startup
