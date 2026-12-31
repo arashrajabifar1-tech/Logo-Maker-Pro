@@ -1,5 +1,15 @@
 # Roadmap
 
+## 0.2.0 — Premium studio refresh
+
+- [x] Refined dark design system and editor hierarchy
+- [x] Compact inline SVG icon system without an icon CDN
+- [x] Smaller, consistent buttons and tool controls
+- [x] Improved artboard framing and metadata
+- [x] Responsive layout refinements for narrow screens
+- [ ] Complete hands-on desktop and mobile browser QA
+
+
 ## 0.1.0 — Foundation
 
 - [x] Static responsive studio shell
