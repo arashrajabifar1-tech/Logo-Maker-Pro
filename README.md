@@ -1,113 +1,62 @@
-# Logo Maker Pro
+# Tizandish Design Studio
 
-A lightweight, browser-based logo design studio. The first release focuses on a useful, dependency-free editor that runs directly in a modern browser.
+A local-first browser design suite, evolving from Logo Maker Pro into three separate workspaces: logo/vector design, precision 2D drafting and 3D modeling.
 
 Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 
-## Current release
+## Current development status
 
-- Version: 0.3.0 — reliability and QA baseline
-- Status: Feature branch under review; browser/device QA is still pending
-- Runtime: Modern browser; no build step or package installation required
+- Version track: 0.4.0 — modular studio foundation.
+- Current branch: feat/0.4-modular-design-studio.
+- The existing root editor remains the Logo Maker Pro application.
+- A non-destructive studio concept is available at studio/index.html.
+- The logo editor is the only workspace currently connected to a functional editor. 2D Drafting and 3D Modeling are clearly marked as planned; they are not implemented yet.
+- No merge to main or deployment has been performed.
 
-## Features
+## Workspaces
 
-### Studio experience (0.2.0)
+### Logo & Vector
+The existing Canvas-based editor supports text and basic shapes, layer ordering, undo/redo, local JSON save/open, and PNG/SVG export. Its existing project format is preserved during this transition.
 
-- Refined dark studio layout with a clearer visual hierarchy.
-- Compact, consistent inline SVG icon system for toolbar and controls.
-- Focused inspector sections, compact actions, and updated layer presentation.
-- Responsive workspace layout with reduced visual clutter.
-- No external icon library, font CDN, or required runtime dependency.
+### 2D Drafting — planned
+A separate geometry-first workspace targeting explicit units, coordinate input, grid, pan/zoom, snapping, orthographic drawing, dimensions, layers, measurement and SVG export. DXF is a later interoperability milestone.
 
+### 3D Modeling — planned
+A separate scene-based workspace targeting primitives, X/Y/Z transforms, camera controls, materials, lighting and local scene files. Parametric CAD and STEP/IGES are explicitly later-stage evaluations, not part of the first 3D milestone.
 
-- Add text, rectangles, circles, triangles, and stars.
-- Select, drag, duplicate, rename, and delete design elements.
-- Edit position, dimensions, color, outline, opacity, font, and text alignment.
-- Reorder layers.
-- Undo and redo recent editing operations.
-- Change canvas background and dimensions.
-- Export artwork as PNG or SVG.
-- Save a working draft in browser storage.
-- Import and export project files as JSON.
-- Responsive Persian interface for desktop and mobile.
-- Validated project import and browser quick-save data with bounded schema rules.
+## Architecture
 
-## Quality checks (0.3.0)
+See docs/PRODUCT_DIRECTION.md for the product decision, workspace boundaries and delivery sequence. See docs/ARCHITECTURE.md for the document envelope and technical contracts.
 
-The editor remains dependency-free at runtime. Development checks use only Node.js built-ins:
+Key rules:
+- One product shell; independent editor engines and payload schemas.
+- Load a workspace only when selected; keep 3D code out of logo-only sessions.
+- Local-first, portable files; no required paid APIs or accounts.
+- Preserve existing logo projects through explicit migration tests.
+- Do not describe planned modules as working features.
 
-- `npm run check` validates JavaScript syntax, checks editor HTML/DOM wiring and local assets, and runs project-schema tests.
-- Imported JSON projects are normalized before entering editor state: object types, dimensions, numeric ranges, colors, fonts, text length, and duplicate IDs are checked.
-- GitHub Actions runs the checks for pushes to the main/feature branches and pull requests targeting main.
+## Quality checks
 
-No npm package installation is needed by end users. For contributors, run `npm run check` with Node.js 20 or newer.
+Development checks use Node.js built-ins:
+- npm run check — JavaScript syntax and automated tests.
+- Existing project-schema tests protect the logo editor's import boundary.
+- Studio-shell smoke tests validate the workspace selector and local asset wiring.
 
-## Deploy to GitHub Pages
+End users do not need to install npm packages to open the static application. Contributors need Node.js 20 or newer.
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions** and save.
-3. Open the **Actions** tab and run **Deploy Logo Maker Pro to GitHub Pages** (or push a new commit to `main`).
-4. Wait for the deployment workflow to finish successfully, then open https://arashrajabifar1-tech.github.io/Logo-Maker-Pro/.
+## Open locally
 
-The workflow deploys the repository root as a static site; `index.html` is already at that root. The workflow cannot enable Pages automatically with the default `GITHUB_TOKEN`; GitHub requires Pages to be enabled/configured in repository settings first. No VPN is required to enable the Pages setting, although network restrictions may affect opening the published site.
+- Logo editor: open index.html.
+- Studio workspace selector: open studio/index.html.
+- For local HTTP testing, serve the repository root with any static HTTP server.
 
-## Run locally
+## Privacy
 
-1. Download or clone this repository.
-2. Open index.html in a modern browser.
-3. Start creating a logo. No server or dependency installation is required for the current version.
+The current logo editor stores its quick draft in browser localStorage. Portable files are exported/imported by the user. No design upload service is required.
 
-For local web-server testing, serve the repository root with any static HTTP server.
+## Deployment
 
-## Project structure
-
-~~~text
-Logo-Maker-Pro/
-├── index.html
-├── src/
-│   ├── app.js
-│   └── styles.css
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN_SYSTEM.md
-│   └── ROADMAP.md
-├── tests/
-│   └── MANUAL_QA.md
-├── .gitignore
-├── LICENSE
-└── README.md
-~~~
-
-## Keyboard shortcuts
-
-| Shortcut | Action |
-| --- | --- |
-| Ctrl/Cmd + Z | Undo |
-| Ctrl/Cmd + Y | Redo |
-| Ctrl/Cmd + S | Save draft in this browser |
-| Delete / Backspace | Delete selected object |
-| Escape | Clear selection |
-
-## Data and privacy
-
-The current editor stores its quick draft in the browser localStorage. Portable project files are exported and imported by the user. The application does not upload designs to a server. Do not store passwords, API keys, or private customer information in project files.
-
-## Known limitations in 0.1.0
-
-- Object selection uses rectangular hit areas; rotated objects do not yet have precision hit-testing.
-- The editor uses a Canvas rendering surface. Individual objects are editable while the project is open, but there is no collaborative editing.
-- Text appearance depends on fonts available in the user's browser and operating system.
-- Browser storage can be cleared by the browser; use Save Project and download JSON backups for important work.
-- The 0.2.0 visual refresh has passed static source checks, but full browser and device testing is still pending.
-
-## Development principles
-
-- Keep the core dependency-free and fast.
-- Preserve editable project data separately from rendering.
-- Keep exports local and predictable.
-- Avoid uploading artwork or requiring paid APIs.
-- Add features behind small, testable modules.
+GitHub Pages must be configured in repository Settings → Pages with Source = GitHub Actions before the workflow can publish. Deployment is not part of this feature branch and has not been performed.
 
 ## License
 
