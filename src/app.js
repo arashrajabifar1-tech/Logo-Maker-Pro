@@ -266,11 +266,9 @@ $("#openProjectBtn").addEventListener("click",()=>$("#projectFileInput").click()
 $("#projectFileInput").addEventListener("change",async(event)=>{
  const file=event.target.files&&event.target.files[0];if(!file)return;
  try{
-  const parsed=JSON.parse(await file.text());
-  if(!parsed||!Array.isArray(parsed.objects)||!Number.isFinite(parsed.width)||!Number.isFinite(parsed.height))throw new Error("invalid project");
-  snapshot();state.width=Math.max(200,Math.min(3000,parsed.width));state.height=Math.max(200,Math.min(3000,parsed.height));
-  state.background=safeColor(parsed.background,"#ffffff");
-  state.objects=parsed.objects.filter((item)=>item&&typeof item==="object"&&["text","rect","circle","triangle","star"].includes(item.type)).map((item)=>({...item,id:item.id||makeId()}));
+  const parsed=window.LogoProjectSchema.normalizeProject(JSON.parse(await file.text()));
+  snapshot();state.width=parsed.width;state.height=parsed.height;
+  state.background=parsed.background;state.objects=parsed.objects;
   refreshNextId(); state.selectedId=null;window.logoProjectName=file.name.replace(/\.json$/i,"");
   syncCanvasControls();render();notify("پروژه با موفقیت باز شد.");
  }catch(error){notify("فایل پروژه معتبر نیست یا قابل خواندن نیست.");}
@@ -330,13 +328,9 @@ document.addEventListener("keydown",(event)=>{
 try{
  const saved=localStorage.getItem("logo-maker-pro-project");
  if(saved){
-  const parsed=JSON.parse(saved);
-  if(parsed&&Array.isArray(parsed.objects)){
-   state.width=Math.max(200,Math.min(3000,parsed.width||1000));state.height=Math.max(200,Math.min(3000,parsed.height||700));
-   state.background=safeColor(parsed.background,"#ffffff");
-   state.objects=parsed.objects.filter((item)=>item&&["text","rect","circle","triangle","star"].includes(item.type));
-   refreshNextId();window.logoProjectName="پروژه ذخیره‌شده";
-  }
+  const parsed=window.LogoProjectSchema.normalizeProject(JSON.parse(saved));
+  state.width=parsed.width;state.height=parsed.height;state.background=parsed.background;
+  state.objects=parsed.objects;refreshNextId();window.logoProjectName="پروژه ذخیره‌شده";
  }
 }catch(error){/* Ignore damaged local drafts and start clean. */}
 syncCanvasControls();updateHistoryButtons();render();

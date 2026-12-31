@@ -1,5 +1,19 @@
 # Manual QA checklist
 
+## Automated checks (0.3.0)
+
+- [x] `node --check src/project-schema.js`
+- [x] `npm run check` — syntax checks and 8 automated tests passed in GitHub Actions run #15.
+- [ ] Confirm the GitHub Actions CI run for the pull request.
+
+## 0.3.0 project-data validation
+
+- [ ] Import a valid project JSON and confirm all editable fields remain intact.
+- [ ] Import malformed JSON and confirm the current design remains unchanged.
+- [ ] Import a project with duplicate IDs and confirm selection/layer actions remain unique.
+- [ ] Import a project with unsupported types or more than 500 objects and confirm it is rejected.
+- [ ] Refresh with an older local draft and confirm it is normalized safely.
+
 ## 0.2.0 visual refresh
 
 - [ ] Verify compact SVG icons render consistently in toolbar, inspector, and layer list.
