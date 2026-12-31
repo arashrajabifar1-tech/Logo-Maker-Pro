@@ -32,6 +32,16 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 - Import and export project files as JSON.
 - Responsive Persian interface for desktop and mobile.
 
+## Quality checks (0.3.0)
+
+The editor remains dependency-free at runtime. Development checks use only Node.js built-ins:
+
+- `npm run check` validates JavaScript syntax and runs the project-schema test suite.
+- Imported JSON projects are normalized before entering editor state: object types, dimensions, numeric ranges, colors, fonts, text length, and duplicate IDs are checked.
+- GitHub Actions runs the checks for pushes to the main/feature branches and pull requests targeting main.
+
+No npm package installation is needed by end users. For contributors, run `npm run check` with Node.js 20 or newer.
+
 ## Deploy to GitHub Pages
 
 1. Open **Settings → Pages** in this repository.
