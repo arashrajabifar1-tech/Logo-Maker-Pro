@@ -16,16 +16,16 @@ test("loads local project schema before the editor", () => {
 });
 
 test("all static editor ID selectors exist in the HTML", () => {
-  const htmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  const htmlIds = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(htmlIds).size, htmlIds.length, "HTML contains duplicate IDs");
   const known = new Set(htmlIds);
-  const referenced = [...app.matchAll(/\$\("#([^"]+)"\)/g)].map(match => match[1]);
+  const referenced = [...app.matchAll(/\\$\\("#([^"]+)"\\)/g)].map(match => match[1]);
   const missing = [...new Set(referenced)].filter(id => !known.has(id));
   assert.deepEqual(missing, [], "app.js references missing HTML IDs");
 });
 
 test("editor assets are local and the canvas is present", () => {
-  assert.match(html, /<canvas\b[^>]*id="logoCanvas"/);
-  assert.match(html, /href="src\/styles\.css"/);
-  assert.doesNotMatch(html, /<(?:script|link)\b[^>]*(?:src|href)="https?:\/\//i);
+  assert.match(html, /<canvas\\b[^>]*id="logoCanvas"/);
+  assert.match(html, /href="src\\/styles\\.css"/);
+  assert.doesNotMatch(html, /<(?:script|link)\\b[^>]*(?:src|href)="https?:\\/\\//i);
 });
