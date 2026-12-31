@@ -3,7 +3,7 @@
 ## Automated checks (0.3.0)
 
 - [x] `node --check src/project-schema.js`
-- [x] `node --test tests/project-schema.test.js` — 5 tests passed in a local Node.js run.
+- [x] `npm run check` — syntax checks and 8 automated tests passed in GitHub Actions run #15.
 - [ ] Confirm the GitHub Actions CI run for the pull request.
 
 ## 0.3.0 project-data validation
