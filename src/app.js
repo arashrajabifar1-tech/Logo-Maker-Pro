@@ -15,6 +15,10 @@ const fields = {
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const selected = () => state.objects.find((item) => item.id===state.selectedId) || null;
 const makeId = () => "obj-"+(nextId++);
+function refreshNextId(){
+ const ids=state.objects.map((item)=>{const match=/^obj-(\\d+)$/.exec(String(item.id||""));return match?Number(match[1]):0;});
+ nextId=Math.max(nextId,state.objects.length+1,...ids,1);
+}
 function notify(message){
  const toast=$("#toast"); toast.textContent=message; toast.classList.add("show");
  clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2300);
@@ -26,7 +30,7 @@ function snapshot(){
 function restore(target){
  state.width=target.width; state.height=target.height; state.background=target.background;
  state.objects=clone(target.objects); state.selectedId=target.selectedId;
- nextId=Math.max(nextId,...state.objects.map((item)=>Number(String(item.id).split("-")[1])+1||1),1);
+ refreshNextId();
  syncCanvasControls(); render();
 }
 function undo(){
@@ -246,10 +250,10 @@ function projectData(){
  return {app:"Logo Maker Pro",schemaVersion:1,savedAt:new Date().toISOString(),width:state.width,height:state.height,background:state.background,objects:state.objects};
 }
 function saveProject(download){
- const data=JSON.stringify(projectData(),null,2);
- try{localStorage.setItem("logo-maker-pro-project",data);}catch(error){notify("فضای ذخیره محلی در دسترس نیست.");return;}
+ const data=JSON.stringify(projectData(),null,2); let stored=true;
+ try{localStorage.setItem("logo-maker-pro-project",data);}catch(error){stored=false;}
  if(download)downloadBlob(new Blob([data],{type:"application/json"}),cleanFilename(window.logoProjectName)+".json");
- notify(download?"فایل پروژه دانلود شد.":"پروژه در مرورگر ذخیره شد.");
+ notify(download?"فایل پروژه دانلود شد.":stored?"پروژه در مرورگر ذخیره شد.":"ذخیره محلی در دسترس نیست؛ از دانلود JSON استفاده کنید.");
 }
 $("#saveProjectBtn").addEventListener("click",()=>saveProject(false));
 $("#downloadProjectBtn").addEventListener("click",()=>saveProject(true));
@@ -262,7 +266,7 @@ $("#projectFileInput").addEventListener("change",async(event)=>{
   snapshot();state.width=Math.max(200,Math.min(3000,parsed.width));state.height=Math.max(200,Math.min(3000,parsed.height));
   state.background=safeColor(parsed.background,"#ffffff");
   state.objects=parsed.objects.filter((item)=>item&&typeof item==="object"&&["text","rect","circle","triangle","star"].includes(item.type)).map((item)=>({...item,id:item.id||makeId()}));
-  state.selectedId=null;window.logoProjectName=file.name.replace(/\.json$/i,"");
+  refreshNextId(); state.selectedId=null;window.logoProjectName=file.name.replace(/\.json$/i,"");
   syncCanvasControls();render();notify("پروژه با موفقیت باز شد.");
  }catch(error){notify("فایل پروژه معتبر نیست یا قابل خواندن نیست.");}
  event.target.value="";
@@ -277,7 +281,7 @@ function escapeXml(value){
 }
 function objectToSvg(item){
  const transform="translate("+(item.x+item.w/2)+" "+(item.y+item.h/2)+") rotate("+(item.rotation||0)+")";
- const fill=item.fill||"#7257e8",stroke=item.stroke||"none";
+ const fill=safeColor(item.fill,"#7257e8"),stroke=safeColor(item.stroke,"#202033");
  const strokeAttr=Number(item.strokeWidth)>0?' stroke="'+escapeXml(stroke)+'" stroke-width="'+Number(item.strokeWidth)+'"':"";
  const opacity=(item.opacity==null?100:item.opacity)/100;let shape="";
  if(item.type==="rect")shape='<rect x="'+(-item.w/2)+'" y="'+(-item.h/2)+'" width="'+item.w+'" height="'+item.h+'" rx="12" fill="'+escapeXml(fill)+'"'+strokeAttr+'/>';
@@ -326,7 +330,7 @@ try{
    state.width=Math.max(200,Math.min(3000,parsed.width||1000));state.height=Math.max(200,Math.min(3000,parsed.height||700));
    state.background=safeColor(parsed.background,"#ffffff");
    state.objects=parsed.objects.filter((item)=>item&&["text","rect","circle","triangle","star"].includes(item.type));
-   nextId=state.objects.length+1;window.logoProjectName="پروژه ذخیره‌شده";
+   refreshNextId();window.logoProjectName="پروژه ذخیره‌شده";
   }
  }
 }catch(error){/* Ignore damaged local drafts and start clean. */}
