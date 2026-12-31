@@ -37,7 +37,7 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 
 The editor remains dependency-free at runtime. Development checks use only Node.js built-ins:
 
-- `npm run check` validates JavaScript syntax and runs the project-schema test suite.
+- `npm run check` validates JavaScript syntax, checks editor HTML/DOM wiring and local assets, and runs project-schema tests.
 - Imported JSON projects are normalized before entering editor state: object types, dimensions, numeric ranges, colors, fonts, text length, and duplicate IDs are checked.
 - GitHub Actions runs the checks for pushes to the main/feature branches and pull requests targeting main.
 
