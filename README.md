@@ -6,8 +6,8 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 
 ## Current release
 
-- Version: 0.2.0 — premium studio refresh
-- Status: Early development
+- Version: 0.3.0 — reliability and QA baseline
+- Status: Feature branch under review; browser/device QA is still pending
 - Runtime: Modern browser; no build step or package installation required
 
 ## Features
@@ -31,6 +31,7 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 - Save a working draft in browser storage.
 - Import and export project files as JSON.
 - Responsive Persian interface for desktop and mobile.
+- Validated project import and browser quick-save data with bounded schema rules.
 
 ## Quality checks (0.3.0)
 
