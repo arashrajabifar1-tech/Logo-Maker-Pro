@@ -45,3 +45,8 @@ The selection overlay is a temporary editor affordance and is not part of export
 - Add schema validation and explicit migration functions.
 - Add unit tests for geometry, project serialization, and exporters.
 - Add zoom/pan controls without changing document coordinates.
+## Project input validation (0.3.0)
+
+All portable JSON projects and browser quick-save data pass through `src/project-schema.js` before entering editor state. The normalizer enforces supported object types, a 500-object limit, bounded canvas and object dimensions, safe color values, a short font allowlist, bounded text, and unique IDs. Invalid project structures are rejected instead of partially replacing the current design.
+
+The schema helper is shared by the browser and Node's built-in test runner; it adds no browser runtime dependency.
