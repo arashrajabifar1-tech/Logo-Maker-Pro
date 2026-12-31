@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d"><meta name="description" content="Logo Maker Pro — a lightweight browser-based logo design studio.">
+<title>Logo Maker Pro</title><link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<a class="brand" href="./" aria-label="Logo Maker Pro home"><span class="brand-mark">L<span>✦</span></span><span class="brand-copy"><strong>Logo Maker</strong><small>PRO STUDIO</small></span></a>
+<div class="project-title"><span class="status-dot"></span><span id="projectName">پروژه بدون عنوان</span><span class="local-tag">ذخیره محلی</span></div>
+<div class="top-actions"><button class="button button-quiet" id="newProjectBtn" type="button">پروژه جدید</button><button class="button button-quiet" id="openProjectBtn" type="button">باز کردن</button><button class="button button-primary" id="saveProjectBtn" type="button">ذخیره پروژه</button><input id="projectFileInput" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main class="workspace">
+<aside class="tool-panel panel">
+<div class="panel-heading"><span>ابزارها</span><span class="muted-count">۰۱</span></div>
+<button class="tool-button active" type="button" data-add="text"><span class="tool-icon">T</span><span>متن</span></button>
+<button class="tool-button" type="button" data-add="rect"><span class="tool-icon">▭</span><span>مستطیل</span></button>
+<button class="tool-button" type="button" data-add="circle"><span class="tool-icon">◯</span><span>دایره</span></button>
+<button class="tool-button" type="button" data-add="triangle"><span class="tool-icon">△</span><span>مثلث</span></button>
+<button class="tool-button" type="button" data-add="star"><span class="tool-icon">☆</span><span>ستاره</span></button>
+<div class="panel-divider"></div>
+<button class="tool-button" id="duplicateBtn" type="button"><span class="tool-icon">▣</span><span>تکثیر</span></button>
+<button class="tool-button danger-text" id="deleteBtn" type="button"><span class="tool-icon">⌫</span><span>حذف</span></button>
+<div class="tool-hint">برای جابه‌جایی، عنصر را روی بوم بکشید.</div>
+<div class="panel-divider"></div><div class="history-actions"><button class="icon-button" id="undoBtn" type="button" title="بازگشت (Ctrl+Z)" aria-label="بازگشت">↶</button><button class="icon-button" id="redoBtn" type="button" title="انجام دوباره (Ctrl+Y)" aria-label="انجام دوباره">↷</button></div>
+</aside>
+<section class="editor-area">
+<div class="editor-toolbar"><div><span class="eyebrow">فضای طراحی</span><strong>بوم لوگو</strong></div><div class="canvas-meta"><span id="canvasDimensions">1000 × 700</span><span class="meta-separator">•</span><span>۱۰۰٪</span></div><div class="export-actions"><button class="button button-outline" id="exportSvgBtn" type="button">خروجی SVG</button><button class="button button-primary" id="exportPngBtn" type="button">دانلود PNG</button></div></div>
+<div class="canvas-scroller"><div class="canvas-frame"><canvas id="logoCanvas" width="1000" height="700" aria-label="بوم طراحی لوگو"></canvas></div></div>
+<div class="editor-footer"><span id="selectionStatus">هیچ عنصری انتخاب نشده است</span><span>راهنما: انتخاب عنصر · کشیدن برای جابه‌جایی · Delete برای حذف</span></div>
+</section>
+<aside class="inspector panel">
+<div class="inspector-section"><div class="panel-heading"><span>ویژگی‌ها</span><span class="inspector-symbol">✧</span></div>
+<div id="emptySelection" class="empty-state"><span class="empty-icon">◇</span><strong>عنصری انتخاب نشده</strong><p>یک عنصر روی بوم انتخاب کنید تا ویژگی‌های آن را ویرایش کنید.</p></div>
+<div id="properties" class="properties hidden">
+<label class="field"><span>نام لایه</span><input id="propName" type="text" maxlength="40"></label>
+<div class="field-row"><label class="field"><span>موقعیت X</span><input id="propX" type="number" step="1"></label><label class="field"><span>موقعیت Y</span><input id="propY" type="number" step="1"></label></div>
+<div class="field-row"><label class="field"><span>عرض</span><input id="propW" type="number" min="1"></label><label class="field"><span>ارتفاع</span><input id="propH" type="number" min="1"></label></div>
+<label class="field"><span>رنگ اصلی</span><input id="propFill" type="color" value="#7257e8"></label>
+<label class="field"><span>رنگ حاشیه</span><input id="propStroke" type="color" value="#202033"></label>
+<label class="field"><span>ضخامت حاشیه</span><input id="propStrokeWidth" type="number" min="0" max="40" value="0"></label>
+<div id="textProperties"><div class="panel-divider"></div><label class="field"><span>متن</span><textarea id="propText" rows="3" maxlength="120">نام برند</textarea></label>
+<label class="field"><span>نوع قلم</span><select id="propFont"><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="serif">Serif</option><option value="sans-serif">Sans-serif</option></select></label>
+<div class="field-row"><label class="field"><span>اندازه</span><input id="propFontSize" type="number" min="8" max="240" value="72"></label><label class="field"><span>وزن</span><select id="propFontWeight"><option value="400">معمولی</option><option value="600">نیمه‌ضخیم</option><option value="700">ضخیم</option></select></label></div>
+<label class="field"><span>تراز متن</span><select id="propAlign"><option value="center">وسط</option><option value="right">راست</option><option value="left">چپ</option></select></label></div>
+<label class="field"><span>شفافیت <b id="opacityValue">۱۰۰٪</b></span><input id="propOpacity" type="range" min="10" max="100" value="100"></label>
+</div></div>
+<div class="inspector-section layers-section"><div class="panel-heading"><span>لایه‌ها</span><span id="layerCount" class="muted-count">۰</span></div><div id="layersList" class="layers-list"><div class="layers-empty">لایه‌ای وجود ندارد.</div></div><div class="layer-actions"><button class="small-button" id="layerUpBtn" type="button">↑ جلو</button><button class="small-button" id="layerDownBtn" type="button">↓ عقب</button></div></div>
+<div class="inspector-section background-section"><div class="panel-heading"><span>پس‌زمینه بوم</span></div><label class="field"><span>رنگ پس‌زمینه</span><input id="backgroundColor" type="color" value="#ffffff"></label><div class="field-row"><label class="field"><span>عرض بوم</span><input id="canvasWidth" type="number" min="200" max="3000" value="1000"></label><label class="field"><span>ارتفاع بوم</span><input id="canvasHeight" type="number" min="200" max="3000" value="700"></label></div><button class="button button-outline full-width" id="applyCanvasSizeBtn" type="button">اعمال اندازه بوم</button></div>
+</aside>
+</main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div><script src="src/app.js" defer></script>
+</body></html>
