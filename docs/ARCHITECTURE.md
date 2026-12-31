@@ -1,52 +1,69 @@
 # Architecture
 
-## Overview
+## Product structure
 
-Logo Maker Pro 0.1.0 is a static client-side application. It uses semantic HTML for controls, CSS for the responsive studio layout, and the Canvas 2D API for rendering.
+Tizandish Design Studio is a local-first suite with three independently loaded workspaces:
+- Logo & Vector — the existing Logo Maker Pro Canvas editor.
+- 2D Drafting — a coordinate- and unit-aware geometry editor.
+- 3D Modeling — a scene-based 3D editor.
 
-There is no build system, backend, authentication service, analytics SDK, or third-party runtime dependency.
+The current root index.html remains the original logo editor during the transition. The new workspace selector lives at studio/index.html and links to the existing editor. Do not change the default entry point until the shell, workspace routing and legacy-project migration have passed QA.
 
-## Runtime flow
+## Runtime principles
+- Static browser-first delivery; no required backend, account, analytics SDK or paid service.
+- Load only the selected workspace. In particular, do not load a 3D renderer in logo or drafting sessions.
+- Shared contracts are allowed; workspace geometry, renderer state and commands remain isolated.
+- Evaluate dependencies against maintenance, license, compressed bundle size, memory use, mobile behavior and offline support before adoption.
 
-1. The editor state stores the canvas size, background, editable object list, and selected object ID.
-2. User actions update this state.
-3. The renderer clears the canvas and redraws the background and every object.
-4. The inspector and layer list are synchronized from the same state.
-5. PNG and SVG exporters serialize the current artwork without the selection outline.
+## Target module boundaries
+- src/platform/: app shell, workspace registry, routing, preferences and file utilities.
+- src/shared/: document envelope, validation, units, command/history and import/export contracts.
+- src/workspaces/logo/: existing logo editor, migrated gradually with compatibility preserved.
+- src/workspaces/drafting/: geometry, drawing commands, snapping, dimensions, renderer and SVG/DXF adapters.
+- src/workspaces/model3d/: scene graph, camera, modeling commands, renderer and model adapters.
 
-## Object model
+## Document envelope
 
-Each editable object is a plain JSON-compatible object:
+The suite uses a versioned outer envelope while each workspace owns its payload schema:
 
-- id: stable identifier within the project.
-- type: text, rect, circle, triangle, or star.
-- name: human-readable layer name.
-- x, y, w, h: canvas-space bounds.
-- fill, stroke, strokeWidth, opacity: appearance.
-- rotation: rotation in degrees.
-- Text objects additionally use text, fontFamily, fontSize, fontWeight, and align.
+~~~json
+{
+  "product": "tizandish-design-studio",
+  "documentVersion": 1,
+  "workspace": "logo | drafting | model3d",
+  "units": "px | mm | cm | m",
+  "payload": {},
+  "metadata": {
+    "name": "Untitled",
+    "createdAt": "",
+    "updatedAt": ""
+  }
+}
+~~~
 
-## Persistence
+Existing Logo Maker Pro project files require an explicit legacy importer. Never silently drop unsupported entities or reinterpret pixel dimensions as physical units.
 
-The quick-save slot uses the browser key logo-maker-pro-project. Portable projects use JSON with app, schemaVersion, savedAt, canvas settings, and objects.
+## Existing logo editor
 
-The project schema is intentionally versioned so future releases can migrate old files instead of silently breaking them.
+The current editor uses semantic HTML, CSS and Canvas 2D. Its state stores canvas dimensions, background, editable objects and selected object ID. The renderer redraws the document; inspector and layers reflect the same state.
 
-## Export
+- Objects: text, rect, circle, triangle, star.
+- Persistence: browser localStorage plus portable JSON.
+- Export: PNG and SVG.
+- Validation: src/project-schema.js normalizes imported and locally saved projects.
 
-- PNG: exports the canvas bitmap at the document's configured dimensions.
-- SVG: serializes each supported object as vector markup.
+## 2D Drafting engine
 
-The selection overlay is a temporary editor affordance and is not part of exported artwork.
+The drafting engine must own a geometry model independent from logo objects. Coordinates are stored in document space, not screen pixels. Units and scale are explicit. Rendering transforms map document coordinates to the viewport. Snapping and orthographic constraints operate on geometry before rendering. Dimensions are derived from geometry and units, not from CSS pixel positions.
 
-## Next architecture improvements
+Initial target: line, polyline, rectangle, circle and arc; grid, pan/zoom, snap, measurement, dimensions, layers, selection, undo/redo, local save and SVG export. DXF is gated on tests and interoperability checks.
 
-- Split state, rendering, input, persistence, and exporters into independent modules.
-- Add schema validation and explicit migration functions.
-- Add unit tests for geometry, project serialization, and exporters.
-- Add zoom/pan controls without changing document coordinates.
-## Project input validation (0.3.0)
+## 3D Modeling engine
 
-All portable JSON projects and browser quick-save data pass through `src/project-schema.js` before entering editor state. The normalizer enforces supported object types, a 500-object limit, bounded canvas and object dimensions, safe color values, a short font allowlist, bounded text, and unique IDs. Invalid project structures are rejected instead of partially replacing the current design.
+The 3D engine owns a scene graph, transforms, camera, materials and lighting. Start with a lazy-loaded WebGL renderer adapter; Three.js is a candidate, not an approved dependency yet. A visual 3D scene editor is not automatically parametric CAD. Boolean solids, constraints, STEP/IGES and engineering-grade operations require separate evaluation of a CAD kernel such as OpenCascade.js.
 
-The schema helper is shared by the browser and Node's built-in test runner; it adds no browser runtime dependency.
+## Testing and release gates
+- Test each workspace independently and test the shared document envelope/migrations.
+- Test geometry, units, snapping, transforms, history, serialization and exporters.
+- Run desktop and low-memory Android browser QA.
+- No merge to main, default-entry replacement or public deployment without explicit owner approval.
