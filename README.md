@@ -32,6 +32,15 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 - Import and export project files as JSON.
 - Responsive Persian interface for desktop and mobile.
 
+## Deploy to GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions** and save.
+3. Open the **Actions** tab and run **Deploy Logo Maker Pro to GitHub Pages** (or push a new commit to `main`).
+4. Wait for the deployment workflow to finish successfully, then open https://arashrajabifar1-tech.github.io/Logo-Maker-Pro/.
+
+The workflow deploys the repository root as a static site; `index.html` is already at that root. The workflow cannot enable Pages automatically with the default `GITHUB_TOKEN`; GitHub requires Pages to be enabled/configured in repository settings first. No VPN is required to enable the Pages setting, although network restrictions may affect opening the published site.
+
 ## Run locally
 
 1. Download or clone this repository.
