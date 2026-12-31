@@ -111,13 +111,14 @@ function safeColor(value,fallback){
  return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;
 }
 function syncProperties(item){
- fields.name.value=item.name||""; fields.x.value=Math.round(item.x); fields.y.value=Math.round(item.y);
- fields.w.value=Math.round(item.w); fields.h.value=Math.round(item.h);
- fields.fill.value=safeColor(item.fill,"#7257e8"); fields.stroke.value=safeColor(item.stroke,"#202033");
- fields.strokeWidth.value=item.strokeWidth||0; fields.text.value=item.text||"";
- fields.font.value=item.fontFamily||"Arial"; fields.fontSize.value=item.fontSize||72;
- fields.fontWeight.value=item.fontWeight||"700"; fields.align.value=item.align||"center";
- fields.opacity.value=item.opacity==null?100:item.opacity;
+ const set=(field,value)=>{if(document.activeElement!==field)field.value=value;};
+ set(fields.name,item.name||""); set(fields.x,Math.round(item.x)); set(fields.y,Math.round(item.y));
+ set(fields.w,Math.round(item.w)); set(fields.h,Math.round(item.h));
+ set(fields.fill,safeColor(item.fill,"#7257e8")); set(fields.stroke,safeColor(item.stroke,"#202033"));
+ set(fields.strokeWidth,item.strokeWidth||0); set(fields.text,item.text||"");
+ set(fields.font,item.fontFamily||"Arial"); set(fields.fontSize,item.fontSize||72);
+ set(fields.fontWeight,item.fontWeight||"700"); set(fields.align,item.align||"center");
+ set(fields.opacity,item.opacity==null?100:item.opacity);
  $("#opacityValue").textContent=(item.opacity==null?100:item.opacity)+"٪";
 }
 function renderLayers(){
