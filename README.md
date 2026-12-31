@@ -50,6 +50,7 @@ Logo-Maker-Pro/
 │   └── styles.css
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── DESIGN_SYSTEM.md
 │   └── ROADMAP.md
 ├── tests/
 │   └── MANUAL_QA.md
