@@ -1,0 +1,11 @@
+{
+  "name": "logo-maker-pro",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Dependency-free browser logo editor",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/app.js && node --check src/project-schema.js && node --test"
+  },
+  "engines": { "node": ">=20" }
+}
