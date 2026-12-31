@@ -16,7 +16,7 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const selected = () => state.objects.find((item) => item.id===state.selectedId) || null;
 const makeId = () => "obj-"+(nextId++);
 function refreshNextId(){
- const ids=state.objects.map((item)=>{const match=/^obj-(\\d+)$/.exec(String(item.id||""));return match?Number(match[1]):0;});
+ const ids=state.objects.map((item)=>{const match=/^obj-(\d+)$/.exec(String(item.id||""));return match?Number(match[1]):0;});
  nextId=Math.max(nextId,state.objects.length+1,...ids,1);
 }
 function notify(message){
