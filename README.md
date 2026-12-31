@@ -6,11 +6,20 @@ Repository: https://github.com/arashrajabifar1-tech/Logo-Maker-Pro
 
 ## Current release
 
-- Version: 0.1.0 — foundation release
+- Version: 0.2.0 — premium studio refresh
 - Status: Early development
 - Runtime: Modern browser; no build step or package installation required
 
 ## Features
+
+### Studio experience (0.2.0)
+
+- Refined dark studio layout with a clearer visual hierarchy.
+- Compact, consistent inline SVG icon system for toolbar and controls.
+- Focused inspector sections, compact actions, and updated layer presentation.
+- Responsive workspace layout with reduced visual clutter.
+- No external icon library, font CDN, or required runtime dependency.
+
 
 - Add text, rectangles, circles, triangles, and stars.
 - Select, drag, duplicate, rename, and delete design elements.
@@ -69,7 +78,7 @@ The current editor stores its quick draft in the browser localStorage. Portable 
 - The editor uses a Canvas rendering surface. Individual objects are editable while the project is open, but there is no collaborative editing.
 - Text appearance depends on fonts available in the user's browser and operating system.
 - Browser storage can be cleared by the browser; use Save Project and download JSON backups for important work.
-- This foundation release has not yet completed cross-browser or device testing.
+- The 0.2.0 visual refresh has passed static source checks, but full browser and device testing is still pending.
 
 ## Development principles
 
