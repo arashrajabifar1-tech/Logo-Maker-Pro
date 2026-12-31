@@ -252,6 +252,7 @@ function saveProject(download){
  notify(download?"فایل پروژه دانلود شد.":"پروژه در مرورگر ذخیره شد.");
 }
 $("#saveProjectBtn").addEventListener("click",()=>saveProject(false));
+$("#downloadProjectBtn").addEventListener("click",()=>saveProject(true));
 $("#openProjectBtn").addEventListener("click",()=>$("#projectFileInput").click());
 $("#projectFileInput").addEventListener("change",async(event)=>{
  const file=event.target.files&&event.target.files[0];if(!file)return;
