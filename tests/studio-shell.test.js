@@ -14,11 +14,11 @@ test("studio shell exposes all three workspaces with truthful availability label
   assert.match(html, /مدل‌سازی سه‌بعدی/);
   assert.match(html, /نسخه اولیه موجود/);
   assert.match(html, /در حال برنامه‌ریزی/);
-  assert.match(html, /href="\\.\\.\\/index\\.html"/);
+  assert.match(html, /href="\.\.\/index\.html"/);
 });
 
 test("studio assets are local and the layout includes a mobile breakpoint", () => {
-  assert.match(html, /href="\\.\\/studio\\.css"/);
-  assert.doesNotMatch(html, /<(?:script|link)\\b[^>]*(?:src|href)="https?:\\/\\//i);
-  assert.match(css, /@media\\(max-width:760px\\)/);
+  assert.match(html, /href="\.\/studio\.css"/);
+  assert.doesNotMatch(html, /<(?:script|link)\b[^>]*(?:src|href)="https?:\/\//i);
+  assert.match(css, /@media\(max-width:760px\)/);
 });
