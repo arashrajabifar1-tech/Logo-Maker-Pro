@@ -104,6 +104,7 @@ function render(){
   ctx.arc(item.w/2+5,item.h/2+5,5,0,Math.PI*2); ctx.fill(); ctx.restore();
  }
  $("#canvasDimensions").textContent=state.width+" × "+state.height;
+ $("#stageDimensions").textContent=state.width+" × "+state.height+" px";
  $("#projectName").textContent=window.logoProjectName||"پروژه بدون عنوان";
  $("#selectionStatus").textContent=item?"انتخاب‌شده: "+item.name:"هیچ عنصری انتخاب نشده است";
  $("#emptySelection").classList.toggle("hidden",Boolean(item));
@@ -135,7 +136,8 @@ function renderLayers(){
   const button=document.createElement("button"); button.type="button";
   button.className="layer-item"+(item.id===state.selectedId?" selected":"");
   const kind=document.createElement("span"); kind.className="layer-kind";
-  kind.textContent=item.type==="text"?"T":item.type==="circle"?"◯":item.type==="star"?"☆":item.type==="triangle"?"△":"▭";
+  const iconId=item.type==="text"?"i-type":item.type==="circle"?"i-circle":item.type==="star"?"i-star":item.type==="triangle"?"i-triangle":"i-rect";
+  kind.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+iconId+'"></use></svg>';
   const name=document.createElement("span"); name.className="layer-name"; name.textContent=item.name||item.type;
   button.append(kind,name); button.addEventListener("click",()=>{state.selectedId=item.id;render();});
   list.appendChild(button);
@@ -207,7 +209,10 @@ canvas.addEventListener("pointercancel",stopDragging);
 canvas.addEventListener("lostpointercapture",stopDragging);
 
 document.querySelectorAll("[data-add]").forEach((button)=>{
- button.addEventListener("click",()=>addObject(button.dataset.add));
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-add]").forEach((tool)=>tool.classList.toggle("active",tool===button));
+  addObject(button.dataset.add);
+ });
 });
 $("#duplicateBtn").addEventListener("click",()=>{
  const item=selected(); if(!item)return notify("ابتدا یک عنصر انتخاب کنید.");
