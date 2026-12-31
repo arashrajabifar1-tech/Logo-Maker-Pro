@@ -53,3 +53,12 @@
 2. Projects remain portable through documented JSON files.
 3. Design data must not be lost when the UI is refactored.
 4. No deployment or public product launch without an explicit owner decision.
+## 0.3.0 — Reliability baseline
+
+- [x] Shared project-data normalizer for imported and locally saved projects
+- [x] Reject malformed project structures and unsupported object types
+- [x] Bound object count, dimensions, text, colors, fonts, and numeric properties
+- [x] Node.js built-in tests for project normalization
+- [x] GitHub Actions CI for syntax and test checks
+- [ ] Browser-based desktop and Android interaction QA
+- [ ] Validate SVG and PNG exports in multiple viewers
