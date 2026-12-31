@@ -1,0 +1,45 @@
+# Manual QA checklist
+
+Run these checks after opening index.html in a current desktop browser and on a mobile browser.
+
+## Startup
+
+- [ ] The studio loads without a server-side dependency.
+- [ ] The canvas is visible and sized 1000 × 700.
+- [ ] No uncaught errors appear in the browser console.
+
+## Editing
+
+- [ ] Add each supported object type.
+- [ ] Select an object from the canvas and from the layer list.
+- [ ] Drag an object and confirm the inspector position updates.
+- [ ] Change object name, dimensions, fill, outline, and opacity.
+- [ ] Change text content, font, size, weight, and alignment.
+- [ ] Duplicate and delete an object.
+- [ ] Move a layer forward and backward.
+
+## History and persistence
+
+- [ ] Undo and redo adding, moving, deleting, and property changes.
+- [ ] Save a draft, refresh the page, and confirm it is restored.
+- [ ] Download a JSON project and open that file again.
+- [ ] Try an invalid JSON file and confirm the app reports an error without crashing.
+
+## Export
+
+- [ ] Export PNG and confirm the selection outline is absent.
+- [ ] Export SVG and open it in a browser or vector editor.
+- [ ] Confirm the exported document dimensions match the canvas settings.
+
+## Responsive checks
+
+- [ ] Use the editor at desktop width.
+- [ ] Use a narrow mobile viewport and verify controls remain reachable.
+- [ ] Test touch dragging on a phone.
+- [ ] Test with a slow device and a project containing several dozen objects.
+
+Record browser, device, test date, and any reproducible issue below.
+
+## Results
+
+Not run yet.
